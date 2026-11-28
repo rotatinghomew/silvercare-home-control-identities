@@ -1,0 +1,18 @@
+{
+  "send-control": {
+    "fields": [
+      "gateway",
+      "command",
+      "binding",
+      "context"
+    ],
+    "lost_replies": []
+  },
+  "sync-gateway": {
+    "fields": [
+      "gateway",
+      "sequence"
+    ],
+    "lost_replies": []
+  }
+}

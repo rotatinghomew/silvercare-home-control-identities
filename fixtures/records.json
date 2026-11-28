@@ -1,0 +1,172 @@
+{
+  "accounts": [
+    {
+      "id": "resident-1",
+      "issuer": "civic-local",
+      "subject": "R-08"
+    },
+    {
+      "id": "worker-1",
+      "issuer": "registry-install",
+      "subject": "W-44"
+    },
+    {
+      "id": "relative-1",
+      "issuer": "civic-local",
+      "subject": "R-23"
+    }
+  ],
+  "households": [
+    {
+      "id": "family-1",
+      "resident": "resident-1",
+      "gateway": "gw-r",
+      "rooms": [
+        "kitchen",
+        "corridor"
+      ]
+    }
+  ],
+  "invitations": [
+    {
+      "id": "invite-1",
+      "house": "family-1",
+      "actor": "worker-1",
+      "rooms": [
+        "kitchen"
+      ],
+      "operations": [
+        "灯光"
+      ],
+      "accepted_at": "2031-06-02T09:00:00+08:00"
+    },
+    {
+      "id": "invite-2",
+      "house": "family-1",
+      "actor": "relative-1",
+      "rooms": [
+        "corridor"
+      ],
+      "operations": [
+        "灯光"
+      ],
+      "accepted_at": "2031-06-02T09:00:00+08:00"
+    }
+  ],
+  "work_orders": [
+    {
+      "id": "work-1",
+      "house": "family-1",
+      "installer": "worker-1",
+      "site": "install-N",
+      "room": "corridor",
+      "starts": "2031-06-05T10:00:00+08:00",
+      "ends": "2031-06-05T16:00:00+08:00"
+    }
+  ],
+  "home_checks": [
+    {
+      "id": "check-door",
+      "order": "work-1",
+      "resident": "resident-1",
+      "at": "2031-06-05T10:03:00+08:00"
+    }
+  ],
+  "order_changes": [
+    {
+      "id": "chg-1",
+      "order": "work-1",
+      "at": "2031-06-05T11:31:00+08:00",
+      "state": "stopped"
+    }
+  ],
+  "device_assignments": [
+    {
+      "id": "dev-1",
+      "gateway": "gw-r",
+      "room": "corridor",
+      "device": "lamp-X",
+      "binding": "bind-1",
+      "effective_at": "2031-06-01T09:00:00+08:00"
+    },
+    {
+      "id": "dev-2",
+      "gateway": "gw-r",
+      "room": "kitchen",
+      "device": "lamp-X",
+      "binding": "bind-2",
+      "effective_at": "2031-06-05T11:50:00+08:00"
+    },
+    {
+      "id": "dev-3",
+      "gateway": "gw-r",
+      "room": "kitchen",
+      "device": "lamp-Y",
+      "binding": "bind-3",
+      "effective_at": "2031-06-01T09:00:00+08:00"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd-1",
+      "account": "worker-1",
+      "basis": "work-1",
+      "device": "lamp-X",
+      "binding": "bind-1",
+      "action": "switch_on",
+      "at": "2031-06-05T10:05:00+08:00"
+    },
+    {
+      "id": "cmd-2",
+      "account": "worker-1",
+      "basis": "work-1",
+      "device": "lamp-X",
+      "binding": "bind-1",
+      "action": "switch_off",
+      "at": "2031-06-05T10:56:00+08:00"
+    },
+    {
+      "id": "cmd-3",
+      "account": "worker-1",
+      "basis": "invite-1",
+      "device": "lamp-Y",
+      "binding": "bind-3",
+      "action": "switch_off",
+      "at": "2031-06-05T11:55:00+08:00"
+    }
+  ],
+  "gateway_facts": [
+    {
+      "id": "gf-1",
+      "gateway": "gw-r",
+      "command": "cmd-1",
+      "state": "executed",
+      "at": "2031-06-05T10:08:00+08:00",
+      "received_at": "2031-06-05T12:42:00+08:00"
+    },
+    {
+      "id": "gf-2",
+      "gateway": "gw-r",
+      "command": null,
+      "state": "disconnected",
+      "at": "2031-06-05T10:40:00+08:00",
+      "received_at": "2031-06-05T10:41:00+08:00"
+    },
+    {
+      "id": "gf-3",
+      "gateway": "gw-r",
+      "command": "cmd-2",
+      "state": "queued",
+      "at": "2031-06-05T10:57:00+08:00",
+      "received_at": "2031-06-05T12:42:00+08:00"
+    },
+    {
+      "id": "gf-4",
+      "gateway": "gw-r",
+      "command": null,
+      "state": "reconnected",
+      "at": "2031-06-05T12:40:00+08:00",
+      "received_at": "2031-06-05T12:41:00+08:00"
+    }
+  ]
+}
